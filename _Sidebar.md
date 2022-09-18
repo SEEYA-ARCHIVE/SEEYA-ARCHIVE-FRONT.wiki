@@ -7,7 +7,7 @@
         <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/MSW">MSW</a>
         </li>
         <li>
-        <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/">디자인시스템 적용</a>
+        <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/디자인시스템">디자인시스템 적용</a>
         </li>
         <li>
         <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/MSW">페이지별 SEO 설정</a>
