@@ -16,6 +16,9 @@
             <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/BFF도입">BFF 도입기</a>
         </li>
         <li>
+            <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/CI/CD">CI/CD</a>
+        </li>
+        <li>
             <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/ServersideProps-vs-StaticProps">ServerSideProps vs StaticProps
         </a>
         </li>      
