@@ -1,0 +1,1 @@
+# ServersideProps vs StaticProps
