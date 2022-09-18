@@ -1,5 +1,4 @@
 # 🚀 Planning
-* 📏 Etc...
 * <details open>
   <summary>🏢 프론트엔드 개선</summary>
     <ul>
