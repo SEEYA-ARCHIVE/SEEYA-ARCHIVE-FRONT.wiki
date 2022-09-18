@@ -32,7 +32,7 @@
       </li>
 <li>
         <a href="https://github.com/SEEYA-ARCHIVE/SEEYA-ARCHIVE-FRONT/wiki/MSW">모바일 뷰
-
+</a>
       </li>
     </ul>
 </details>
