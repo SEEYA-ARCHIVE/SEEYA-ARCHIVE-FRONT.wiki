@@ -51,3 +51,10 @@ import { setUpMocks } from '../src/api/mock/index';
 })();
  */
 ```
+
+## 서버 내부의 fetch 요청이 msw에 intercept되지 않는 이슈 
+
+- 노드 버전 18에서 fetch가 도입되면서 기존의 msw는 해당 내용까지 커버되지 않음
+- https://github.com/mswjs/msw/issues/1226
+
+스크립트에 experimental기능 끄는 것을 추가해서 해결 `NODE_OPTIONS=' --no-experimental-fetch'`
