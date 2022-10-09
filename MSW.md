@@ -9,6 +9,22 @@
 목데이터를 두고 Promise로 목데이터를 관리할 수 있지만 MSW라는 것을 사용해볼 계획이다. 
 
 ## msw 진행하며 다이나믹 import 관련한 이슈를 만났다.
+
+```
+const isServer = typeof window === 'undefined';
+
+export const setUpMocks = async () => {
+  if (isServer) {
+    const { server } = await import('./server');
+    server.listen();
+  } else {
+    const { worker } = await import('./browser');
+    worker.start();
+  }
+};
+
+```
+
 ```
 /**
  * 1번 실패
