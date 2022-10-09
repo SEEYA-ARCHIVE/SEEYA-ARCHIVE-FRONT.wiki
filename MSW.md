@@ -7,3 +7,31 @@
 기존에도 백엔드에서 에러가 나면 특정 페이지는 작업이 힘들기 때문에 목데이터를 구축해야지라는 생각만 하고 있었는데 이번에 정비할 기회에 작업하기로했다.
 
 목데이터를 두고 Promise로 목데이터를 관리할 수 있지만 MSW라는 것을 사용해볼 계획이다. 
+
+## msw 진행하며 다이나믹 import 관련한 이슈를 만났다.
+```
+/**
+ * 1번 실패
+ */
+// (async () => {
+//   await import('../src/api/mock/index').then(({ setUpMocks }) => setUpMocks());
+// })();
+
+/**
+ * 2번 실패
+ */
+
+// (async () => {
+//   const { setUpMocks } = await import('../src/api/mock/index');
+//   setUpMocks();
+// })();
+
+/**
+ * 3 -성공
+import { setUpMocks } from '../src/api/mock/index';
+ * 
+ * (async () => {
+  await setUpMocks();
+})();
+ */
+```
