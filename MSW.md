@@ -10,6 +10,12 @@
 
 ## msw 진행하며 다이나믹 import 관련한 이슈를 만났다.
 
+결국 이 이슈는 async 함수 내 await를 만났을 시 어떻게 실행되는 지 잘 몰랐기 때문에 발생한 이슈.
+
+await을 만나면 await걸린 함수를 실행하고 뒤의 컨텍스트는 마이크로태스크큐에 넣어둔다. async함수 밖 컨텍스트를 다 실행하고 다시 꺼내와서 await 뒤의 작업을 진행한다. 
+
+아래 1번, 2번 케이스에서는 import+then, async+await에서 setUpMocks함수를 import하고 실행하기 전에 외부 컨텍스트가 실행된다. 그렇기 때문에 msw가 setup되기 전에 API콜이 발생하는 이슈였다.
+
 ```
 const isServer = typeof window === 'undefined';
 
@@ -58,3 +64,11 @@ import { setUpMocks } from '../src/api/mock/index';
 - https://github.com/mswjs/msw/issues/1226
 
 스크립트에 experimental기능 끄는 것을 추가해서 해결 `NODE_OPTIONS=' --no-experimental-fetch'`
+
+---
+
+MSW를 적용했다. 서버가 닫혀있기 때문에 목데이터를 관리하지 않고 있던 상황에서 개발을 할 방법이 없었는데, msw를 적용하면서 기존 코드 수정은 없이 프론트 개발이 가능해졌다.
+
+MSW의 최대 장점은 기존 코드 수정이 필요 없다는 것 아닐까? 
+
+셋팅하면서 이슈들이 많이 발생했지만 이슈에서 배운점도 있었고, msw 도입이 필요한 시기여서 잘 적용한 것 같다. 
